@@ -159,3 +159,9 @@ async def test_action_pull_sensor_observations_per_station_bad_auth_exception(mo
 
         with pytest.raises(handlers.client.StevensConnectUnauthorizedException):
             await handlers.action_pull_sensor_observations_per_station(integration, action_config)
+
+
+def test_type_description_defaults_to_the_portal_text():
+    from app import settings
+
+    assert settings.INTEGRATION_TYPE_DESCRIPTION == "Field station readings such as water depth and temperature."
